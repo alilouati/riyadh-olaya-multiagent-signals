@@ -1,0 +1,147 @@
+{
+ "sumo": [
+  "Eclipse SUMO sumo Version 1.23.1",
+  " Build features: Darwin-23.6.0 arm64 AppleClang 16.0.0.16000026 Release FMI Proj GUI FMT Intl SWIG Eigen GDAL GL2PS JuPedSim"
+ ],
+ "platform": "macOS-26.6.2-arm64-arm-64bit",
+ "machine": "arm64",
+ "python": "3.12.13",
+ "ollama_version": "ollama version is 0.40.12",
+ "api/version": {
+  "version": "0.40.12"
+ },
+ "api/tags": {
+  "models": [
+   {
+    "name": "qwen2.5:7b",
+    "model": "qwen2.5:7b",
+    "modified_at": "2026-10-21T23:43:54.245736863+03:00",
+    "size": 4683087332,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "qwen2",
+     "families": [
+      "qwen2"
+     ],
+     "parameter_size": "7.6B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 32768,
+     "embedding_length": 3584,
+     "runner": "ggml"
+    },
+    "capabilities": [
+     "completion",
+     "tools"
+    ]
+   },
+   {
+    "name": "llama3.2:latest",
+    "model": "llama3.2:latest",
+    "modified_at": "2026-10-21T21:23:38.115350616+03:00",
+    "size": 2019393189,
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "details": {
+     "parent_model": "",
+     "format": "gguf",
+     "family": "llama",
+     "families": [
+      "llama"
+     ],
+     "parameter_size": "3.2B",
+     "quantization_level": "Q4_K_M",
+     "context_length": 131072,
+     "embedding_length": 3072,
+     "runner": "ggml"
+    },
+    "capabilities": [
+     "completion",
+     "tools"
+    ]
+   }
+  ]
+ },
+ "api/ps": {
+  "models": []
+ },
+ "show_llama3.2": {
+  "thinking": {
+   "values": [
+    false
+   ],
+   "default": false
+  },
+  "parameters": "stop                           \"<|start_header_id|>\"\nstop                           \"<|end_header_id|>\"\nstop                           \"<|eot_id|>\"",
+  "template_source": "go_template",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "llama",
+   "families": [
+    "llama"
+   ],
+   "parameter_size": "3.2B",
+   "quantization_level": "Q4_K_M"
+  },
+  "model_info": {
+   "general.architecture": "llama",
+   "general.basename": "Llama-3.2",
+   "general.file_type": 15,
+   "general.finetune": "Instruct",
+   "general.languages": [
+    "en",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "hi",
+    "es",
+    "th"
+   ],
+   "general.parameter_count": 3212749888,
+   "general.quantization_version": 2,
+   "general.size_label": "3B",
+   "general.tags": [
+    "facebook",
+    "meta",
+    "pytorch",
+    "llama",
+    "llama-3",
+    "text-generation"
+   ],
+   "general.type": "model",
+   "llama.attention.head_count": 24,
+   "llama.attention.head_count_kv": 8,
+   "llama.attention.key_length": 128,
+   "llama.attention.layer_norm_rms_epsilon": 1e-05,
+   "llama.attention.value_length": 128,
+   "llama.block_count": 28,
+   "llama.context_length": 131072,
+   "llama.embedding_length": 3072,
+   "llama.feed_forward_length": 8192,
+   "llama.rope.dimension_count": 128,
+   "llama.rope.freq_base": 500000,
+   "llama.vocab_size": 128256,
+   "tokenizer.ggml.bos_token_id": 128000,
+   "tokenizer.ggml.eos_token_id": 128009,
+   "tokenizer.ggml.merges": [],
+   "tokenizer.ggml.model": "gpt2",
+   "tokenizer.ggml.pre": "llama-bpe",
+   "tokenizer.ggml.token_type": [],
+   "tokenizer.ggml.tokens": []
+  },
+  "capabilities": [
+   "completion",
+   "tools"
+  ],
+  "modified_at": "2026-10-21T21:23:38.115350616+03:00"
+ },
+ "traci": "present",
+ "sumolib": "present",
+ "numpy": "2.4.4",
+ "pandas": "2.3.3",
+ "torch": "2.14.1",
+ "hw": "ERR [Errno 2] No such file or directory: 'sysctl'",
+ "mem": "17179869184"
+}

@@ -1,0 +1,13 @@
+station_code,station_name,line,station_type,stop_sequence,lon,lat
+5B4,Ad Dhabab,Line5,Deep Underground,80,46.70836,24.70916
+1C1,Al Urubah,Line1,Deep Underground,9,46.67537,24.71322
+1B4,Al Wurud 2,Line1,Deep Underground,8,46.67113,24.72173
+1C2,Alinma Bank,Line1,Deep Underground,10,46.68032,24.70317
+5C1,As Sulimaniyah,Line5,Deep Underground,81,46.69954,24.71304
+2B1,At Takhassussi,Line2,Shallow Underground,29,46.65465,24.72341
+1C3,Bank Albilad,Line1,Deep Underground,11,46.68393,24.69651
+1C4,King Fahad Library,Line1,Deep Underground,12,46.68737,24.68969
+1D2,Ministry of Interior,Line1,Deep Underground,13,46.69505,24.67424
+5C2,King Salman Park,Line5,Deep Underground,82,46.70106,24.72834
+1B3/2B2,stc,Line1,Deep Underground,7,46.66688,24.72680
+1B3/2B2,stc,Line2,Deep Underground,30,46.66655,24.72656

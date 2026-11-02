@@ -21,11 +21,21 @@ Safety envelope: JSON schema per junction → admissibility checker (cited evide
 code/        simulation, agents, MARL training, job runner (run from this folder)
   sim/       SUMO networks (actuated, delay-based), bus stops, junction map (tls_map.json)
   policies/  trained PPO policies (marl120, marl30) with training curves and metadata
+  data/      OpenStreetMap extract and Royal Commission for Riyadh City open data (signals, bus stops, metro stations)
 analysis/    analysis scripts producing tables and figures from the results
 results/     run summaries and derived tables; runs.tar.gz = per-run summary, minute time series, decision logs
+  campaign_v1/  earlier campaign (free-text LLM agents, organisational variants): summary_v1.csv, runs_v1.zip
+  network/      demand calibration, network summary, tool versions
+screenshots/ sumo-gui screenshots (crash site, Olaya St x Al Urubah Rd in the rush, King Fahd Rd x Tahliah St)
 ```
 
-## Experiments
+## Campaigns
+- **Version 2 (main):** `03_run_v2.py` + `agents_v2.py` (schema-constrained output, fault injection, PPO baselines);
+  analysis scripts `06`–`10` in `analysis/`; results in `results/`.
+- **Version 1 (earlier):** `03_run.py` + `agents.py` (free-text JSON output; centralised and hierarchical coordination,
+  institutional ablations); analysis `05_analyse_v1.py`, `09_analyse_v1.py`, `10_paired_v1.py`; results in `results/campaign_v1/`.
+
+## Experiments (version 2)
 - Scenarios: average demand (scale 0.9), evening rush (1.8), crash (2 of 3 lanes of Olaya St, min 25–40),
   metro-station surge (min 25–45), two ambulances; demand sweep 0.6–1.8.
 - Seeds: 1–10 at average demand and in the crash (rule agents 1–9; seed 10 fails reproducibly in the look-ahead's
