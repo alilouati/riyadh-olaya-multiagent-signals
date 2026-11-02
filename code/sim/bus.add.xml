@@ -1,0 +1,18 @@
+<additional>
+  <busStop id="bs9_1_65100" lane="272#10-AddedOffRampEdge_0" startPos="33.6" endPos="48.6" name="Olaya 215"/>
+  <busStop id="bs9_1_90922" lane="407#0-AddedOnRampEdge_2" startPos="30.9" endPos="45.9" name="Olaya 218"/>
+  <busStop id="bs9_1_68405" lane="276#3_0" startPos="441.2" endPos="456.2" name="Olaya 212"/>
+  <busStop id="bs9_1_52746" lane="74#1_0" startPos="74.3" endPos="89.3" name="Al-Olaya 613"/>
+  <busStop id="bs9_1_90919" lane="261#2_0" startPos="366.2" endPos="381.2" name="Olaya 211"/>
+  <busStop id="bs9_1_90920" lane="272#8_0" startPos="0.0" endPos="15.0" name="Olaya 216"/>
+  <busStop id="bs9_1_90921" lane="434#2_0" startPos="302.7" endPos="317.7" name="Olaya 217"/>
+  <busStop id="bs9_2_52743" lane="394#1-AddedOnRampEdge_1" startPos="54.4" endPos="69.4" name="Al-Olaya 512"/>
+  <busStop id="bs9_2_52745" lane="394#1-AddedOffRampEdge_1" startPos="40.0" endPos="55.0" name="Al-Olaya 513"/>
+  <busStop id="bs9_2_68415" lane="299#0_0" startPos="77.6" endPos="92.6" name="Olaya 113"/>
+  <busStop id="bs9_2_90910" lane="798#1_0" startPos="184.9" endPos="199.9" name="Olaya 110"/>
+  <busStop id="bs9_2_90911" lane="452#5_0" startPos="138.1" endPos="153.1" name="Olaya 111"/>
+  <busStop id="bs9_2_90913" lane="435#4-AddedOffRampEdge_0" startPos="0.0" endPos="15.0" name="Olaya 116"/>
+  <busStop id="bs9_2_90914" lane="586_0" startPos="87.3" endPos="102.3" name="Olaya 117"/>
+  <busStop id="bs9_2_90915" lane="53#1-AddedOffRampEdge_0" startPos="56.7" endPos="71.7" name="Olaya 118"/>
+  <busStop id="bs9_2_90912" lane="437#0_0" startPos="63.5" endPos="78.5" name="Olaya 114"/>
+</additional>

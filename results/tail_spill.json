@@ -1,0 +1,30 @@
+{
+ "Average": [
+  [
+   "King Fahd Rd x Tahliah St",
+   26
+  ],
+  [
+   "Olaya St x Tahliah St",
+   10
+  ],
+  [
+   "King Fahd Rd x Al Urubah Rd",
+   2
+  ]
+ ],
+ "Crash": [
+  [
+   "King Fahd Rd x Tahliah St",
+   24
+  ],
+  [
+   "King Abdulaziz Rd x Al Urubah Rd",
+   6
+  ],
+  [
+   "Olaya St x Tahliah St",
+   4
+  ]
+ ]
+}

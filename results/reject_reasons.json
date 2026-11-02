@@ -1,0 +1,72 @@
+{
+ "active": [
+  [
+   "priority_unjustified",
+   203
+  ],
+  [
+   "favours_empty_phase",
+   160
+  ],
+  [
+   "evidence_mismatch",
+   42
+  ]
+ ],
+ "lost": [
+  [
+   "weights_len",
+   748
+  ],
+  [
+   "no_evidence",
+   126
+  ],
+  [
+   "favours_empty_phase",
+   16
+  ],
+  [
+   "priority_unjustified",
+   16
+  ],
+  [
+   "evidence_mismatch",
+   14
+  ]
+ ],
+ "none": [
+  [
+   "favours_empty_phase",
+   346
+  ],
+  [
+   "evidence_phase",
+   225
+  ],
+  [
+   "evidence_mismatch",
+   54
+  ],
+  [
+   "evidence_format",
+   24
+  ],
+  [
+   "weights_len",
+   7
+  ]
+ ],
+ "n": {
+  "none": 1693,
+  "active": 5284,
+  "lost": 1706
+ },
+ "fallback_runs": [
+  "incident_agentic_s5_x0.9",
+  "peak_agentic_s1_x0.9",
+  "peak_agentic_s8_x0.9",
+  "peak_agentic_s2_x0.9",
+  "peak_agentic_s3_x0.9"
+ ]
+}

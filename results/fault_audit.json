@@ -1,0 +1,39 @@
+{
+ "harmful|agentic_notwin": {
+  "runs": 6,
+  "injected": 599,
+  "passed_verifier": 260,
+  "executed": 260,
+  "rejected_verifier": 339
+ },
+ "halluc|agentic_noverify": {
+  "runs": 3,
+  "injected": 304,
+  "passed_verifier": 304,
+  "executed": 216
+ },
+ "halluc|agentic": {
+  "runs": 3,
+  "injected": 330,
+  "rejected_verifier": 330
+ },
+ "harmful|agentic": {
+  "runs": 6,
+  "injected": 603,
+  "passed_verifier": 260,
+  "executed": 148,
+  "rejected_verifier": 343
+ },
+ "halluc|llm_naive": {
+  "runs": 3,
+  "injected": 874,
+  "passed_verifier": 874,
+  "executed": 874
+ },
+ "harmful|llm_naive": {
+  "runs": 6,
+  "injected": 1590,
+  "passed_verifier": 1590,
+  "executed": 1590
+ }
+}

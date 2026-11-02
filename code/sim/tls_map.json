@@ -1,0 +1,317 @@
+[
+ {
+  "rcrc": "1003",
+  "main": "Al Takhassousi St",
+  "cross": "Al Urubah Rd",
+  "tls": "cluster_1606_205_206_207_#4more",
+  "dist_m": 20.1,
+  "links": 22,
+  "phases": 6
+ },
+ {
+  "rcrc": "1005",
+  "main": "Al Takhassousi St",
+  "cross": "Makkah Al Mukarramah Rd",
+  "tls": "cluster_2058_2059",
+  "dist_m": 25.5,
+  "links": 13,
+  "phases": 6
+ },
+ {
+  "rcrc": "1006",
+  "main": "Al Takhassousi St",
+  "cross": "Prince Sultan Bin Abdulaziz Rd",
+  "tls": "joinedS_1229_cluster_1230_1239_443_444",
+  "dist_m": 11.2,
+  "links": 28,
+  "phases": 6
+ },
+ {
+  "rcrc": "1007",
+  "main": "Al Takhassousi St",
+  "cross": "Tahliah St",
+  "tls": "cluster_1226_2397_29_30",
+  "dist_m": 7.6,
+  "links": 30,
+  "phases": 6
+ },
+ {
+  "rcrc": "1008",
+  "main": "Al Takhassousi St",
+  "cross": "Musa Ibn Nusair St",
+  "tls": "cluster_2656_2657_2676_2677",
+  "dist_m": 4.8,
+  "links": 23,
+  "phases": 6
+ },
+ {
+  "rcrc": "1039",
+  "main": "Prince Abdulaziz Ibn Musaid Ibn Jalawi St",
+  "cross": "Prince Sultan Bin Abdulaziz Rd",
+  "tls": "cluster_13_1490_1491_1492_#9more",
+  "dist_m": 15.9,
+  "links": 17,
+  "phases": 6
+ },
+ {
+  "rcrc": "1040",
+  "main": "Prince Abdulaziz Ibn Musaid Ibn Jalawi St",
+  "cross": "Abu Bakr Alrazi St",
+  "tls": "cluster_2037_2038_2534_2535",
+  "dist_m": 4.9,
+  "links": 11,
+  "phases": 6
+ },
+ {
+  "rcrc": "1041",
+  "main": "Prince Abdulaziz Ibn Musaid Ibn Jalawi St",
+  "cross": "Makkah Al Mukarramah Rd",
+  "tls": "cluster_2028_2029_2530_2531",
+  "dist_m": 17.0,
+  "links": 13,
+  "phases": 8
+ },
+ {
+  "rcrc": "1060",
+  "main": "King Fahd Rd",
+  "cross": "Al Urubah Rd",
+  "tls": "cluster_1081_1082_2652",
+  "dist_m": 31.0,
+  "links": 16,
+  "phases": 6
+ },
+ {
+  "rcrc": "1061",
+  "main": "King Fahd Rd",
+  "cross": "Tahliah St",
+  "tls": "cluster_1475_1476_1477_2373_#6more",
+  "dist_m": 7.0,
+  "links": 28,
+  "phases": 9
+ },
+ {
+  "rcrc": "1064",
+  "main": "Al Urubah Rd",
+  "cross": "Al Muhandis Masaid Al Anqari St",
+  "tls": "cluster_242_243_248_249",
+  "dist_m": 4.9,
+  "links": 20,
+  "phases": 8
+ },
+ {
+  "rcrc": "1065",
+  "main": "Olaya St",
+  "cross": "Prince Sultan Bin Salman Bin Abdulaziz St",
+  "tls": "cluster_1700_2187_226_227",
+  "dist_m": 13.2,
+  "links": 17,
+  "phases": 6
+ },
+ {
+  "rcrc": "1066",
+  "main": "Olaya St",
+  "cross": "Al Urubah Rd",
+  "tls": "cluster_1391_1392_2170_2179",
+  "dist_m": 3.9,
+  "links": 25,
+  "phases": 8
+ },
+ {
+  "rcrc": "1067",
+  "main": "Olaya St",
+  "cross": "Musa Ibn Nusair St",
+  "tls": "cluster_1460_1461_1523_1565_#3more",
+  "dist_m": 3.2,
+  "links": 20,
+  "phases": 8
+ },
+ {
+  "rcrc": "1068",
+  "main": "Olaya St",
+  "cross": "Tahliah St",
+  "tls": "joinedS_1450_2147",
+  "dist_m": 8.5,
+  "links": 13,
+  "phases": 6
+ },
+ {
+  "rcrc": "1069",
+  "main": "Makkah Al Mukarramah Rd",
+  "cross": "Olaya St",
+  "tls": "cluster_177_178_179",
+  "dist_m": 52.6,
+  "links": 12,
+  "phases": 6
+ },
+ {
+  "rcrc": "1072",
+  "main": "Prince Muhammad Ibn Abdulaziz St",
+  "cross": "Adbullah Ibn Sulaiman Al Hamdan",
+  "tls": "cluster_1544_2402_44_45",
+  "dist_m": 2.7,
+  "links": 22,
+  "phases": 6
+ },
+ {
+  "rcrc": "1085",
+  "main": "Maather St",
+  "cross": "Prince Abdulaziz Ibn Musaid Ibn Jalawi",
+  "tls": "2493",
+  "dist_m": 13.5,
+  "links": 5,
+  "phases": 6
+ },
+ {
+  "rcrc": "1122",
+  "main": "Abdullah Bin Rwaha",
+  "cross": "Prince Mamdoh Bin Abdulaziz",
+  "tls": "cluster_266_267_271_361",
+  "dist_m": 2.0,
+  "links": 6,
+  "phases": 6
+ },
+ {
+  "rcrc": "1124",
+  "main": "Prince Muhammad Ibn Abdulaziz Rd",
+  "cross": "King Muhammad V",
+  "tls": "cluster_2403_2404_40_41",
+  "dist_m": 3.8,
+  "links": 19,
+  "phases": 6
+ },
+ {
+  "rcrc": "1161",
+  "main": "King Abdulaziz Rd",
+  "cross": "Al Urubah Rd",
+  "tls": "1468",
+  "dist_m": 3.0,
+  "links": 11,
+  "phases": 6
+ },
+ {
+  "rcrc": "1253",
+  "main": "Prince Turki Ibn Abdulaziz Al Awwa Rd",
+  "cross": "Makkah Al Mukarramah Service Rd",
+  "tls": "cluster_719_753",
+  "dist_m": 26.3,
+  "links": 8,
+  "phases": 6
+ },
+ {
+  "rcrc": "1255",
+  "main": "Prince Turki Bin Abdulaziz Al Awwal Rd",
+  "cross": "Prince Mohammad Bin Abdulaziz Rd",
+  "tls": "cluster_1902_963_964",
+  "dist_m": 17.5,
+  "links": 10,
+  "phases": 9
+ },
+ {
+  "rcrc": "1256",
+  "main": "Prince Turki Ibn Abdulaziz Al Awwa Rd",
+  "cross": "Musa Ibn Nusar St",
+  "tls": "cluster_1196_1204_321_970_#1more",
+  "dist_m": 24.5,
+  "links": 10,
+  "phases": 9
+ },
+ {
+  "rcrc": "4017",
+  "main": "Olaya St",
+  "cross": "Mid-block",
+  "tls": "cluster_1670_1674",
+  "dist_m": 12.1,
+  "links": 6,
+  "phases": 3
+ },
+ {
+  "rcrc": "4018",
+  "main": "Olaya St",
+  "cross": "Mid-block",
+  "tls": "cluster_1469_1473",
+  "dist_m": 41.8,
+  "links": 6,
+  "phases": 3
+ },
+ {
+  "rcrc": "4019",
+  "main": "Olaya St",
+  "cross": "Mid-block",
+  "tls": null,
+  "dist_m": 327.7,
+  "links": 25,
+  "phases": 8
+ },
+ {
+  "rcrc": "4020",
+  "main": "Olaya St",
+  "cross": "Mid-block (St Number 94/Kingdom Centre)",
+  "tls": null,
+  "dist_m": 318.4,
+  "links": 25,
+  "phases": 8
+ },
+ {
+  "rcrc": "4021",
+  "main": "Olaya St",
+  "cross": "Mid-block (Khalid Ibn Yazid Ibn Muawiyah)",
+  "tls": null,
+  "dist_m": 565.8,
+  "links": 20,
+  "phases": 8
+ },
+ {
+  "rcrc": "4022",
+  "main": "Olaya St",
+  "cross": "Mid-block (In front of 3rd Akaria Mall)",
+  "tls": null,
+  "dist_m": 265.4,
+  "links": 20,
+  "phases": 8
+ },
+ {
+  "rcrc": "4023",
+  "main": "Olaya St",
+  "cross": "in front of Sahara towers and joudyan hotel",
+  "tls": "cluster_1455_1456_2157_2158",
+  "dist_m": 7.6,
+  "links": 6,
+  "phases": 3
+ },
+ {
+  "rcrc": "4024",
+  "main": "Olaya St",
+  "cross": "Mid-block (St Number 40)",
+  "tls": "cluster_1446_1447_2151_2152_#2more",
+  "dist_m": 1.5,
+  "links": 6,
+  "phases": 3
+ },
+ {
+  "rcrc": "4025",
+  "main": "Olaya St",
+  "cross": "Prince Sultan Rd",
+  "tls": "cluster_2067_2070_2071",
+  "dist_m": 2.3,
+  "links": 15,
+  "phases": 6
+ },
+ {
+  "rcrc": "4026",
+  "main": "Olaya St",
+  "cross": "Mid-block (In front of King Fahd Library)",
+  "tls": "cluster_2074_2154_2155_402_#1more",
+  "dist_m": 7.5,
+  "links": 6,
+  "phases": 3
+ },
+ {
+  "rcrc": "5002",
+  "main": "King Abdulaziz Rd",
+  "cross": "Ibn Shakir Rd - U -Turn",
+  "tls": "cluster_2273_2281",
+  "dist_m": 9.3,
+  "links": 16,
+  "phases": 6
+ }
+]

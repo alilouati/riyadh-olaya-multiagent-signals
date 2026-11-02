@@ -1,0 +1,109 @@
+{
+ "agentic_noschema": {
+  "coord": 180,
+  "coord_ok": 113,
+  "junction": 2070,
+  "junction_ok": 1286,
+  "why_favours_empty_phase": 424,
+  "why_evidence_phase": 575,
+  "twin": 180,
+  "twin_ok": 122,
+  "why_evidence_mismatch": 73,
+  "why_weights_len": 7,
+  "why_no_evidence": 7,
+  "why_evidence_format": 73
+ },
+ "rule_twin": {
+  "junction": 14893,
+  "junction_ok": 14893,
+  "twin": 948,
+  "twin_ok": 603
+ },
+ "agentic_twinsel": {
+  "coord": 270,
+  "coord_ok": 233,
+  "junction": 3245,
+  "junction_ok": 2960,
+  "twin": 270,
+  "twin_ok": 95,
+  "choice_rule": 83,
+  "choice_llm": 95,
+  "why_priority_unjustified": 147,
+  "choice_keep": 92,
+  "why_favours_empty_phase": 167,
+  "why_evidence_mismatch": 27
+ },
+ "stress/model": {
+  "junction": 15790,
+  "junction_ok": 14376,
+  "why_priority_unjustified": 873,
+  "why_favours_empty_phase": 4502,
+  "why_evidence_mismatch": 1610,
+  "coord": 622,
+  "coord_ok": 566,
+  "twin": 441,
+  "twin_ok": 304,
+  "why_weights_len": 41,
+  "why_no_evidence": 82
+ },
+ "agentic_nocoord": {
+  "junction": 2068,
+  "junction_ok": 1647,
+  "why_priority_unjustified": 260,
+  "twin": 113,
+  "twin_ok": 76,
+  "why_favours_empty_phase": 172,
+  "why_evidence_mismatch": 25
+ },
+ "agentic_noverify": {
+  "coord": 180,
+  "coord_ok": 180,
+  "junction": 2073,
+  "junction_ok": 2073,
+  "why_priority_unjustified": 87,
+  "twin": 180,
+  "twin_ok": 123,
+  "why_favours_empty_phase": 167,
+  "why_evidence_mismatch": 26
+ },
+ "llm_naive": {
+  "junction": 8370,
+  "junction_ok": 8370,
+  "why_priority_unjustified": 778,
+  "why_evidence_mismatch": 68,
+  "why_favours_empty_phase": 1742
+ },
+ "agentic": {
+  "coord": 1328,
+  "coord_ok": 1138,
+  "junction": 15356,
+  "junction_ok": 12953,
+  "twin": 1330,
+  "twin_ok": 935,
+  "why_favours_empty_phase": 780,
+  "why_priority_unjustified": 842,
+  "why_evidence_mismatch": 186,
+  "why_weights_len": 748,
+  "why_no_evidence": 874
+ },
+ "agentic_nomemory": {
+  "coord": 180,
+  "coord_ok": 164,
+  "junction": 2070,
+  "junction_ok": 1953,
+  "why_priority_unjustified": 54,
+  "twin": 180,
+  "twin_ok": 114,
+  "why_evidence_mismatch": 8,
+  "why_favours_empty_phase": 60
+ },
+ "agentic_notwin": {
+  "coord": 180,
+  "coord_ok": 161,
+  "junction": 2061,
+  "junction_ok": 1925,
+  "why_priority_unjustified": 62,
+  "why_evidence_mismatch": 26,
+  "why_favours_empty_phase": 74
+ }
+}

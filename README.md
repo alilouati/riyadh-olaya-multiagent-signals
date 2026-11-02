@@ -1,0 +1,60 @@
+# Olaya district: language-model agents vs. multi-agent RL for network signal supervision (SUMO)
+
+Code, network, trained policies and results of a simulation campaign on the **31 actuated signals of the
+Olaya district, Riyadh** (SUMO 1.23.1 + TraCI). Five supervisors adjust the maximum greens of the junctions'
+vehicle-actuated programs on the same bounded interface:
+
+| Controller tag | Supervisor |
+|---|---|
+| `fixed`, `actuated`, `delaybased`, `maxpressure` | classical baselines (actuated = default programs) |
+| `marl120`, `marl30` | parameter-shared PPO, decision every 120 s / 30 s, trained 400 episodes (seeds 101–199) |
+| `rule_twin` | rule-based agents (weights from relative queues) inside the safety envelope |
+| `agentic` | LLM junction agents + coordinator (Llama 3.2 3B via Ollama) inside the safety envelope |
+| `llm_naive` | LLM agents without the envelope |
+| `agentic_notwin/noverify/nocoord/nomemory/noschema/twinsel` | envelope variants (one layer removed / look-ahead selection) |
+
+Safety envelope: JSON schema per junction → admissibility checker (cited evidence must match detector data) →
+120-s look-ahead in a cloned SUMO instance (`saveState`/`loadState`) → execution by the actuated program.
+
+## Layout
+```
+code/        simulation, agents, MARL training, job runner (run from this folder)
+  sim/       SUMO networks (actuated, delay-based), bus stops, junction map (tls_map.json)
+  policies/  trained PPO policies (marl120, marl30) with training curves and metadata
+analysis/    analysis scripts producing tables and figures from the results
+results/     run summaries and derived tables; runs.tar.gz = per-run summary, minute time series, decision logs
+```
+
+## Experiments
+- Scenarios: average demand (scale 0.9), evening rush (1.8), crash (2 of 3 lanes of Olaya St, min 25–40),
+  metro-station surge (min 25–45), two ambulances; demand sweep 0.6–1.8.
+- Seeds: 1–10 at average demand and in the crash (rule agents 1–9; seed 10 fails reproducibly in the look-ahead's
+  second SUMO instance), 1–5 elsewhere, 1–3 for sweep, variants, faults and the second model (qwen2.5:7b).
+- Fault injection: `FAULT=0.3 FAULT_KIND=halluc|harmful`.
+- 378 unique run configurations (`results/summary_clean.csv`, deduplicated keeping the last rerun).
+
+## Reproduce
+```bash
+cd code
+python 01_build_network.py && python 01b_build_delaybased.py       # network from OSM + open signal register
+python 02_demand.py 0.9 1 peak                                       # routes: scale, seed, scenario
+python rl_train.py 120 400 marl120                                   # PPO policy (optional; trained policies included)
+python 03_run_v2.py peak agentic 1 0.9                               # scenario controller seed scale
+# scenarios: peak | incident | metro | emergency ; controllers as in the table above
+python ../analysis/08_numbers_tables.py outputs_v2 <out_dir>
+python ../analysis/10_operational_lenses.py <results_dir> <out_dir> sim/olaya_actuated.net.xml sim/tls_map.json
+```
+`runner.py` executes a job queue (`jobs/queue.txt`, one command per line) with two workers.
+LLM agents require a local Ollama server (`OLLAMA_URL`, `LLM_MODEL`); runs used temperature 0, seed 7, context 4096.
+
+## Key metrics in `summary_clean.csv`
+`mean_delay_s` (served vehicles), `total_delay_s` (incl. insertion delay and unfinished vehicles), `unfinished`,
+`pending_end`, `ambulance_travel_s`, `bus_delay_s`, `ev_wh_per_km`, `llm_calls`, `verify_reject/pass`,
+`twin_evals/rejected`, `schema_fallbacks`, `wall_s`.
+
+## Hardware
+MacBook Pro M2 Pro, 16 GB; two runs in parallel; ~25 min wall time per LLM-agent run of 75 simulated minutes.
+
+## Author and funding
+Ali Louati, Department of Information Systems, College of Computer Engineering and Sciences,
+Prince Sattam bin Abdulaziz University. Funded by Prince Sattam bin Abdulaziz University, project PSAU/2025/01/44926.
