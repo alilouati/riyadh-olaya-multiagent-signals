@@ -16,6 +16,25 @@ vehicle-actuated programs on the same bounded interface:
 Safety envelope: JSON schema per junction → admissibility checker (cited evidence must match detector data) →
 120-s look-ahead in a cloned SUMO instance (`saveState`/`loadState`) → execution by the actuated program.
 
+## Quick demo (watch the district in sumo-gui)
+Requirements: SUMO 1.23 and Python 3 with numpy; option 5 also needs Ollama with `ollama pull llama3.2`.
+
+Double-click `demo.command` (in this folder) in Finder, or run `bash demo.command`, and choose:
+
+| Option | Scenario | Supervisor |
+|---|---|---|
+| 1 | Average demand | actuated signals (today's programs) |
+| 2 | Evening rush (1.8 x demand) | actuated signals |
+| 3 | Crash on Olaya St (2 of 3 lanes closed, minutes 25-40) | actuated signals |
+| 4 | Crash on Olaya St | max-pressure |
+| 5 | Crash on Olaya St | LLM junction agents + coordinator inside the safety envelope |
+| 6 | Crash on Olaya St | multi-agent RL (trained PPO policy) |
+
+Vehicles are coloured by state: red = stopped, blue = car, green = EV, purple = bus. Pan and zoom freely, and use
+the *Delay* box in the toolbar to change the speed. The first run of a scenario builds its routes (about a minute).
+By hand: `cd code && DEMO=1 python3 03_run_v2.py incident agentic 1 0.9` (`DEMO_DELAY`, `GUI_ZOOM`, `GUI_LON`,
+`GUI_LAT` adjust speed and view). Demo runs are saved as `*_gui` runs and in `gui_runs.csv`, never in `summary.csv`.
+
 ## Layout
 ```
 code/        simulation, agents, MARL training, job runner (run from this folder)

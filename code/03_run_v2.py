@@ -11,6 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 home, b = find_sumo()
 import traci, sumolib
+if os.environ.get("DEMO"):  # closing the sumo-gui window ends a demo; say so instead of printing a traceback
+    _hook = sys.excepthook
+    sys.excepthook = lambda t, v, tb: print("sumo-gui was closed, demo stopped.") if issubclass(t, traci.exceptions.FatalTraCIError) else _hook(t, v, tb)
 from sim_core import Junction, ActJunction
 import agents as A
 import agents_v2 as A2
@@ -29,7 +32,7 @@ END = DEMAND_S + CLEAR_S
 
 FAULT = float(os.environ.get("FAULT", "0")); FAULT_KIND = os.environ.get("FAULT_KIND", "harmful")
 MODEL_TAG = "" if JUNCTION_MODEL.startswith("llama3.2") else "_" + JUNCTION_MODEL.replace(":", "").replace(".", "")
-rid = f"{scen}_{ctrl}_s{seed}_x{scale:g}" + (f"_f{FAULT_KIND}{FAULT:g}" if FAULT > 0 else "") + MODEL_TAG + ("_gui" if os.environ.get("GUI") else "")
+rid = f"{scen}_{ctrl}_s{seed}_x{scale:g}" + (f"_f{FAULT_KIND}{FAULT:g}" if FAULT > 0 else "") + MODEL_TAG + ("_gui" if os.environ.get("GUI") or os.environ.get("DEMO") else "")
 RD = os.path.join(OUT, "runs", rid); os.makedirs(RD, exist_ok=True)
 tmp = tempfile.mkdtemp(prefix="olaya_")
 rou = os.path.join(SIM, "routes", f"{'peak' if scen == 'incident' else scen}_s{seed}_x{scale:g}.rou.xml")
@@ -44,11 +47,14 @@ base = [b("sumo"), "-n", net_file, "-r", rou, "-a", os.path.join(SIM, "bus.add.x
         "--end", str(END)]
 trip = os.path.join(tmp, "tripinfo.xml")
 cmd = base + ["--tripinfo-output", trip, "--tripinfo-output.write-unfinished", "--device.emissions.probability", "1"]
-GUI = os.environ.get("GUI")
+DEMO = os.environ.get("DEMO")            # watch a run live in sumo-gui (no screenshots, window stays open)
+GUI = os.environ.get("GUI") or DEMO
 FR_DIR = os.path.join(OUT, "video_frames", rid)
 if GUI:
-    os.makedirs(FR_DIR, exist_ok=True)
-    cmd = [b("sumo-gui")] + cmd[1:] + ["--start", "--quit-on-end", "--delay", "0", "--window-size", "1280,800"]
+    if not DEMO:
+        os.makedirs(FR_DIR, exist_ok=True)
+    cmd = [b("sumo-gui")] + cmd[1:] + ["--start", "--delay", os.environ.get("DEMO_DELAY", "40") if DEMO else "0",
+                                       "--window-size", "1280,800"] + ([] if DEMO else ["--quit-on-end"])
     vs = os.path.join(SIM, "view.xml")
     open(vs, "w").write('<viewsettings><scheme name="standard"/><delay value="0"/></viewsettings>')
     cmd += ["-g", vs]
@@ -65,7 +71,7 @@ tls_ids = [t for t in names if t in tc.trafficlight.getIDList()]
 if GUI:
     gx, gy = net.convertLonLat2XY(float(os.environ.get("GUI_LON", "46.6820")), float(os.environ.get("GUI_LAT", "24.7000")))
     tc.gui.setOffset("View #0", gx, gy); tc.gui.setZoom("View #0", float(os.environ.get("GUI_ZOOM", "600")))
-    GUI_T0, GUI_T1, GUI_DT = (int(x) for x in os.environ.get("GUI_T", "1440,2640,6").split(","))
+    GUI_T0, GUI_T1, GUI_DT = (int(x) for x in os.environ.get("GUI_T", f"0,{END},5" if DEMO else "1440,2640,6").split(","))
 adaptive = ctrl not in ("fixed", "actuated", "delaybased")
 JC = ActJunction if ON_ACT else Junction
 J = {t: JC(tc, t, names[t], net) for t in tls_ids} if adaptive else {}
@@ -346,14 +352,15 @@ for step in range(END):
                 vs_.append([round(x, 1), round(y, 1), round(tc.vehicle.getAngle(v)), round(tc.vehicle.getSpeed(v), 1), tc.vehicle.getTypeID(v)[:3]])
         snap_f.write(json.dumps({"t": int(now), "veh": vs_, "tls": {t: tc.trafficlight.getRedYellowGreenState(t) for t in snap_tls}}) + "\n")
     if GUI and GUI_T0 - GUI_DT <= now <= GUI_T1 and now % GUI_DT == 0:
-        tc.gui.setOffset("View #0", gx, gy); tc.gui.setZoom("View #0", float(os.environ.get("GUI_ZOOM", "600")))
+        if not DEMO:                              # in a demo the viewer pans and zooms freely
+            tc.gui.setOffset("View #0", gx, gy); tc.gui.setZoom("View #0", float(os.environ.get("GUI_ZOOM", "600")))
         for v in tc.vehicle.getIDList():          # halting vehicles red, moving vehicles by type
             if v.startswith("crash"): tc.vehicle.setColor(v, (40, 40, 40, 255)); continue
             if tc.vehicle.getSpeed(v) < 0.5: tc.vehicle.setColor(v, (215, 40, 40, 255))
             elif "bus" in tc.vehicle.getTypeID(v): tc.vehicle.setColor(v, (142, 68, 173, 255))
             elif "ev" in tc.vehicle.getTypeID(v).lower(): tc.vehicle.setColor(v, (46, 158, 106, 255))
             else: tc.vehicle.setColor(v, (59, 111, 182, 255))
-    if GUI and GUI_T0 <= now <= GUI_T1 and now % GUI_DT == 0:
+    if GUI and not DEMO and GUI_T0 <= now <= GUI_T1 and now % GUI_DT == 0:
         tc.gui.screenshot("View #0", os.path.join(FR_DIR, f"f{int(now):05d}.png"))
         if now >= GUI_T1:
             break
@@ -411,7 +418,7 @@ S = {"scenario": scen, "controller": ctrl, "seed": seed, "scale": scale, "vehicl
      "faults_injected": fault_log["injected"], "fault": FAULT, "fault_kind": FAULT_KIND if FAULT > 0 else "",
      "model": JUNCTION_MODEL, "schema_fallbacks": (jllm.fallbacks if jllm else 0) + (cllm.fallbacks if cllm else 0)}
 json.dump(S, open(os.path.join(RD, "summary.json"), "w"), indent=1)
-sp = os.path.join(OUT, "calibration.csv" if os.environ.get("CALIB") else "gui_runs.csv" if os.environ.get("GUI") else "summary.csv")
+sp = os.path.join(OUT, "calibration.csv" if os.environ.get("CALIB") else "gui_runs.csv" if os.environ.get("GUI") or os.environ.get("DEMO") else "summary.csv")
 new = not os.path.exists(sp)
 with open(sp, "a", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(S.keys()), extrasaction="ignore")
