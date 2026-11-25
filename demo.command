@@ -5,7 +5,7 @@
 # so they never change the campaign results.
 cd "$(dirname "$0")/code"
 export SUMO_HOME="${SUMO_HOME:-/Library/Frameworks/EclipseSUMO.framework/Versions/Current/EclipseSUMO/share/sumo}"
-python3 -c "import numpy" 2>/dev/null || python3 -m pip install --user numpy
+python3 -c "import numpy, pyproj" 2>/dev/null || python3 -m pip install --user numpy pyproj  # pyproj: SUMO needs it to place bus stops and stations from lon/lat
 
 echo "Olaya district demo (31 junctions, 75 simulated minutes; red = stopped, blue = car, green = EV, purple = bus)"
 echo "  1) Average demand, actuated signals (today's programs)          - SUMO + Python"

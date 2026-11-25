@@ -17,7 +17,7 @@ Safety envelope: JSON schema per junction → admissibility checker (cited evide
 120-s look-ahead in a cloned SUMO instance (`saveState`/`loadState`) → execution by the actuated program.
 
 ## Quick demo (watch the district in sumo-gui)
-Requirements: SUMO 1.23 and Python 3 with numpy; option 5 also needs Ollama with `ollama pull llama3.2`.
+Requirements: SUMO 1.23 and Python 3 with numpy and pyproj (installed by the demo if missing); option 5 also needs Ollama with `ollama pull llama3.2`.
 
 Double-click `demo.command` (in this folder) in Finder, or run `bash demo.command`, and choose:
 
